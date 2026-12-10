@@ -10,17 +10,17 @@ jobs:
         steps:
             - name: Nothing but nix
               if: ${{ runner.os == 'Linux' && inputs.ONLY_NIX != 'true' }}
-              uses: wimpysworld/nothing-but-nix@main
+              uses: wimpysworld/nothing-but-nix@c2e538c25cea44285bb375cfe0c0527ac905a2c3 # main
               with:
                   hatchet-protocol: rampage
                   root-safe-haven: 2048
 
             - name: Install nix
-              uses: cachix/install-nix-action@v31
+              uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
 
-            - uses: DeterminateSystems/magic-nix-cache-action@main
+            - uses: DeterminateSystems/magic-nix-cache-action@7a757cab7ee1211f45fdf169aa82f04b7296e697 # main
 
-            - uses: actions/checkout@v6
+            - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
             - name: Run Nix Fast Build
               run: |
