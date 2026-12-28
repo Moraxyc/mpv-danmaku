@@ -34,7 +34,7 @@ jobs:
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
             - name: Setup Rust toolchain
-              uses: actions-rust-lang/setup-rust-toolchain@v1
+              uses: actions-rust-lang/setup-rust-toolchain@166cdcfd11aee3cb47222f9ddb555ce30ddb9659 # v1
 
             - name: Build danmaku-${{ matrix.arch }}
               if: ${{ matrix.os == 'ubuntu-latest' }}
@@ -52,7 +52,7 @@ jobs:
                   7z a danmaku-${{ matrix.arch }}.7z danmaku.dll
 
             - name: Upload
-              uses: actions/upload-artifact@v6
+              uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
               with:
                   name: danmaku-${{ matrix.arch }}
                   path: ${{ matrix.artifact }}
